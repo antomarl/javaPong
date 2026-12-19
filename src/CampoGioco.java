@@ -132,23 +132,26 @@ public class CampoGioco extends JPanel {
         if (collisioneDestra && velocitaX > 0) {
             offsetCPU = (Math.random() * 30) - 15;
             pallinaX = getWidth() - 45 - DIAMETRO;
-            velocitaX = -velocitaX; // fa eseguire il rembalzo se la pallina tocca la rachheta
+            velocitaX = Math.max(-velocitaX - 1, -10); // fa eseguire il rembalzo se la pallina tocca la rachheta
             int centroPallina = pallinaY + DIAMETRO / 2;
             int centroRachetta = racchettaY + 40; // centro della pallina
             int differenza = centroPallina - centroRachetta; // centro della rachheta
             velocitaY = differenza / 8;
-            if (velocitaY == 0 && differenza < 0) {
-                velocitaY = -2;
-            } else if (velocitaY == 0 && differenza > 0) {
-                velocitaY = +2;
-
-            } else {
-                if(Math.random() < 0.5){
-                    velocitaY = 2;
-                } else {
+            if (velocitaY == 0) {
+                if (differenza < 0) {
                     velocitaY = -2;
+                } else if (differenza > 0) {
+                    velocitaY = +2;
+
+                } else {
+                    if(Math.random() < 0.5){
+                        velocitaY = 2;
+                    } else {
+                        velocitaY = -2;
+                    }
                 }
             }
+
         }
 
         boolean collissioneSinistra =
@@ -156,27 +159,29 @@ public class CampoGioco extends JPanel {
                 && pallinaX + DIAMETRO >= 30
                 && pallinaY + DIAMETRO >= racchettaCPUY
                 && pallinaY <= racchettaCPUY + 80;
-        if (collissioneSinistra && velocitaX < 0){
+        if (collissioneSinistra && velocitaX < 0) {
             pallinaX = 45;
-            velocitaX = -velocitaX;
+            velocitaX = Math.min(-velocitaX + 1, 10);
             int centroPallina = pallinaY + DIAMETRO / 2;
             int centroRacchetta = racchettaCPUY + 40;
 
             int differenza = centroPallina - centroRacchetta;
             velocitaY = differenza / 8;
-            if (velocitaY == 0 && differenza < 0) {
-                velocitaY = -2;
-            } else if (velocitaY == 0 && differenza > 0) {
-                velocitaY = +2;
-
-            } else {
-                if(Math.random() < 0.5){
-                    velocitaY = 2;
-                } else {
+            if (velocitaY == 0) {
+                if (differenza < 0) {
                     velocitaY = -2;
-                }
-            }
+                } else if (differenza > 0) {
+                    velocitaY = +2;
 
+                } else {
+                    if (Math.random() < 0.5) {
+                        velocitaY = 2;
+                    } else {
+                        velocitaY = -2;
+                    }
+                }
+
+            }
         }
         // se va troppo in alto:
         if(pallinaY <= 0){
@@ -217,12 +222,11 @@ public class CampoGioco extends JPanel {
         // ripostriamo la pallina al centro
         pallinaX = (getWidth() - DIAMETRO) / 2;
         pallinaY = (getHeight() - DIAMETRO) / 2;
-        velocitaX = -velocitaX;// inverte la posizione orizzontale
-        if (velocitaY == 0){
-            velocitaY = 3;
-        } else {
-            velocitaY = Math.abs(velocitaY);// restituisce il valore assoluto di un numer
-        }
+        if (velocitaX > 0)
+            velocitaX = -5;
+        else
+            velocitaX = -5; // inverte la posizione orizzontale
+        velocitaY = 3;
     }
 
     private void aggiornaCPU() {
